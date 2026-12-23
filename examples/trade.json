@@ -1,0 +1,13 @@
+{
+  "symbol": "XAUUSD",
+  "side": "buy",
+  "lots": 0.1,
+  "entry_time": "2026-01-15 10:00:59",
+  "entry": 2403.73,
+  "exit_time": "2026-01-15 10:32:59",
+  "exit": 2407.73,
+  "sl": 2400.73,
+  "tp": 2408.23,
+  "profit": 40.0,
+  "sample": true
+}
