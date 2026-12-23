@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="#%EF%B8%8F-install">Install</a> · <a href="#-how-to-use">How to use</a> · <a href="#-example">Example</a>
+  <a href="#-install">Install</a> · <a href="#-how-to-use">How to use</a> · <a href="#-example">Example</a>
 </p>
 
 <p align="center">
@@ -24,22 +24,22 @@
 
 <p align="center"><sub>Terminal · Night Desk · Ledger. All pictures show made-up sample data.</sub></p>
 
-## 💡 What is this
+## <img src="assets/icons/about.png" width="24" height="24" alt=""> What is this
 
 A [Claude Code](https://claude.com/claude-code) skill named `trade-recap`. You give Claude your MT5 history. Claude gets the candles, asks which style you want, and renders the video.
 
-## ✨ Features
+## <img src="assets/icons/features.png" width="24" height="24" alt=""> Features
 
 | | |
 |---|---|
-| 📥 **Input** | MT5 report (HTML or XLSX), CSV, screenshot, or typed details |
-| 🎨 **Styles** | **Terminal** (phone chart recording), **Night Desk** (big profit and loss, target and stop zones), **Ledger** (paper journal) |
-| 🕯️ **Candles** | Your MT5 bar export, a CSV, or a Twelve Data result |
-| 🔗 **Several trades** | One video each, or one continuous video |
-| ⏱️ **Control** | Timeframe `M1` to `H4`, replay range, chart scale, video length |
-| 🔊 **Sound** | Ticks, order clicks and a result chime |
+| <img src="assets/icons/input.png" width="16" height="16" alt=""> **Input** | MT5 report (HTML or XLSX), CSV, screenshot, or typed details |
+| <img src="assets/icons/styles.png" width="16" height="16" alt=""> **Styles** | **Terminal** (phone chart recording), **Night Desk** (big profit and loss, target and stop zones), **Ledger** (paper journal) |
+| <img src="assets/icons/candles.png" width="16" height="16" alt=""> **Candles** | Your MT5 bar export, a CSV, or a Twelve Data result |
+| <img src="assets/icons/trades.png" width="16" height="16" alt=""> **Several trades** | One video each, or one continuous video |
+| <img src="assets/icons/control.png" width="16" height="16" alt=""> **Control** | Timeframe `M1` to `H4`, replay range, chart scale, video length |
+| <img src="assets/icons/sound.png" width="16" height="16" alt=""> **Sound** | Ticks, order clicks and a result chime |
 
-## ⬇️ Install
+## <img src="assets/icons/install.png" width="24" height="24" alt=""> Install
 
 You need [Claude Code](https://claude.com/claude-code), `git`, Python 3.9+ and [ffmpeg](https://ffmpeg.org/) on your PATH.
 
@@ -65,7 +65,7 @@ Copy-Item -Recurse -Force ".claude\skills\trade-recap" "$env:USERPROFILE\.claude
 
 Restart Claude Code. `openpyxl` is only for `.xlsx` reports.
 
-## 🚀 How to use
+## <img src="assets/icons/use.png" width="24" height="24" alt=""> How to use
 
 1. In MT5, open **Toolbox > History**, right-click, and select **Report > HTML**.
 2. Ask Claude:
@@ -101,7 +101,7 @@ python .claude/skills/trade-recap/scripts/recap.py video --trade ReportHistory.h
 
 </details>
 
-## 🧪 Example
+## <img src="assets/icons/example.png" width="24" height="24" alt=""> Example
 
 A made-up gold trade ([trade.json](examples/trade.json)) and its candles ([candles.csv](examples/candles.csv)) are in `examples/`.
 
@@ -112,13 +112,13 @@ python ../.claude/skills/trade-recap/scripts/recap.py video --trade trade.json -
 
 This writes three videos to `examples/recaps/`.
 
-## ⚠️ Good to know
+## <img src="assets/icons/note.png" width="24" height="24" alt=""> Good to know
 
 - Prices and fills come from your data. The order of ticks inside a candle is simulated.
 - Every video keeps the `Replay` tag. It shows past trades. It is not advice.
 - Fonts download from Google Fonts on the first run.
 
-## 📁 Project layout
+## <img src="assets/icons/layout.png" width="24" height="24" alt=""> Project layout
 
 | Folder | Content |
 |---|---|
@@ -126,11 +126,11 @@ This writes three videos to `examples/recaps/`.
 | `examples` | Sample trade and candles |
 | `assets` | README pictures |
 
-## 📜 License
+## <img src="assets/icons/license.png" width="24" height="24" alt=""> License
 
 Released under the [MIT License](LICENSE). Copyright (c) 2026 JasonPieterK.
 
-## 🙏 Credits
+## <img src="assets/icons/credits.png" width="24" height="24" alt=""> Credits
 
 - [Phosphor Icons](https://phosphoricons.com/) (MIT) are the icons. See the [license](.claude/skills/trade-recap/assets/Phosphor-LICENSE.txt).
 - [FFmpeg](https://ffmpeg.org/) makes the video.
