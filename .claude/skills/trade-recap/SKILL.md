@@ -14,13 +14,22 @@ Needs Python 3.9+, Pillow, ffmpeg (openpyxl only for .xlsx). Run `scripts/recap.
    - MT5 desktop: Toolbox > History > right-click > Report > HTML or Open XML. `recap.py list REPORT` numbers the trades.
    - CSV export: needs symbol, type, volume, open time, open price, close time, close price, profit.
    - Screenshot or typed details: write `trade.json` (below). Ask only for what is unreadable.
-2. **Ask before rendering**, in one short message, only what the user has not already said (give the default for each):
-   - Style: `terminal` (looks like a phone MT5 screen recording: tick-by-tick candles, one-click panel, History tab at the end; `--theme dark|light`; the default style), `night` (dark, big P&L, target/stop zones), `ledger` (paper journal story), or `all`.
-   - How much to replay (`--range`): just around the trade (default), from a few candles before the first open to the last close (`trades`), some hours before (`4h`), or the full day (`day`).
-   - Chart timeframe (`--tf M1|M5|M15|M30|H1|H4`; default picked to fit; full day suits M15).
-   - Chart scale (`--scale close|normal|wide|fit`; `fit` keeps everything replayed on screen, default for a full day).
-   - Video length in seconds (`--length`; default about 14 for one trade, 18 for two; shorter means faster candles).
-   - Several trades: one video each, or one continuous video (`--pick 1,2 --combine`; same symbol, not overlapping, one price scale).
+2. **Ask with the AskUserQuestion tool. This step is mandatory: never render before the user answers.** A request such as "make a recap" does not choose any setting, so do not pick defaults silently. Skip only a setting the user already stated, or all of them if the user says to use the defaults. Put the default first in each question and add "(Recommended)". The tool takes at most 4 questions with 2-4 options each, and the user can always type another value, so ask in two calls. If the tool is not available, ask the same questions in one message and wait.
+
+   First call:
+   - Style: `terminal` (phone MT5 screen recording: tick-by-tick candles, one-click panel, History tab at the end), `night` (dark, big P&L, target/stop zones), `ledger` (paper journal story), `all`.
+   - Range (`--range`): `trade` (around the trade), `trades` (a few candles before the first open to the last close), `4h` (hours before), `day` (full day).
+   - Chart timeframe (`--tf`): automatic (omit the flag), `M1`, `M5`, `M15`. `M30`, `H1`, `H4` can be typed.
+   - Length (`--length`): automatic (about 14 s for one trade, 18 s for two; omit the flag), 10, 30. Shorter means faster candles.
+
+   Second call (ask only what applies):
+   - Theme (`--theme`, only for `terminal` or `all`): `dark`, `light`.
+   - Chart scale (`--scale`, not for `terminal` alone): automatic (omit the flag; a full day uses `fit`), `close`, `normal`, `wide`. `fit` can be typed.
+   - Several trades: one video each, or one continuous video (`--pick 1,2 --combine`; same symbol, not overlapping, one price scale). If it is not clear which trades, ask that first.
+   - Time zone of the trade times (`--tz`): `WIB`, broker server time, `UTC`.
+   - Takeaway line (`--note`, only for `ledger` or `all`): no note, or the user types their own words.
+
+   If more than 4 questions apply, make a third call. Then repeat the chosen settings in one line and render.
 3. **Get candles** covering the chosen range up to the last exit: about 40 bars before entry, or from 00:00 (in the trade times' zone) for `day`. Fetch at the chosen timeframe or a finer one (without `--tf`, keep the hold around 15-70 bars).
    - Best (exact broker prices): MT5 > View > Symbols > Bars > choose symbol, timeframe, range > Export Bars.
    - Else the Twelve Data connector: `get_time_series(symbol="XAU/USD", interval="1min", start_date="YYYY-MM-DD HH:MM:SS", end_date=..., outputsize=...)`. Save the returned `result` text unchanged to `candles.csv`. Fetch a few extra hours if the broker's time zone differs.
