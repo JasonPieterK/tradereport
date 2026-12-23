@@ -1,32 +1,47 @@
 <h1 align="center">tradereport</h1>
 
-<p align="center">A <a href="https://claude.com/claude-code">Claude Code</a> skill that turns a closed MT5 trade into a 9:16 replay video with real candles and sound.</p>
+<p align="center">
+  Turn a closed MT5 trade into a 9:16 replay video. Real candles, sound, three styles.
+</p>
+
+<p align="center">
+  <a href="#%EF%B8%8F-install">Install</a> · <a href="#-how-to-use">How to use</a> · <a href="#-example">Example</a>
+</p>
 
 <p align="center">
   <img src="https://shieldcn.dev/badge/stack-Claude%20Code%20skill-0a0a0a.svg" alt="stack: Claude Code skill">
   <img src="https://shieldcn.dev/badge/python-3.9%2B-2563eb.svg" alt="Python 3.9 or newer">
+  <img src="https://shieldcn.dev/badge/output-1080x1920%20MP4-d97706.svg" alt="output: 1080x1920 MP4">
   <a href="LICENSE"><img src="https://shieldcn.dev/badge/license-MIT-7c3aed.svg" alt="license: MIT"></a>
   <img src="https://shieldcn.dev/github/stars/JasonPieterK/tradereport.svg" alt="GitHub stars">
 </p>
 
 <p align="center">
-  <img src="assets/demo.gif" width="300" alt="Replay of a sample trade in the Terminal style">
+  <img src="assets/demo.gif" width="32%" alt="Terminal style, animated replay">
+  <img src="assets/night.png" width="32%" alt="Night Desk style">
+  <img src="assets/ledger.png" width="32%" alt="Ledger style">
 </p>
 
-The skill is installed as `trade-recap`. All pictures on this page show made-up sample data, and the videos say `SAMPLE`.
+<p align="center"><sub>Terminal · Night Desk · Ledger. All pictures show made-up sample data.</sub></p>
 
-## What it is
+## 💡 What is this
 
-You give Claude your MT5 history (HTML or XLSX report, CSV, or a screenshot). Claude gets the candles, asks which style you want, and renders an MP4 (1080x1920, 60 fps, about 20 seconds).
+A [Claude Code](https://claude.com/claude-code) skill named `trade-recap`. You give Claude your MT5 history. Claude gets the candles, asks which style you want, and renders the video.
 
-| Terminal | Night Desk | Ledger |
-|:---:|:---:|:---:|
-| <img src="assets/terminal.png" width="240" alt="Terminal style"> | <img src="assets/night.png" width="240" alt="Night Desk style"> | <img src="assets/ledger.png" width="240" alt="Ledger style"> |
-| Phone chart recording, History tab at the end | Dark, big profit and loss, target and stop zones | Paper trade journal |
+## ✨ Features
 
-## Install guide
+| | |
+|---|---|
+| 📥 **Input** | MT5 report (HTML or XLSX), CSV, screenshot, or typed details |
+| 🎨 **Styles** | **Terminal** (phone chart recording), **Night Desk** (big profit and loss, target and stop zones), **Ledger** (paper journal) |
+| 🕯️ **Candles** | Your MT5 bar export, a CSV, or a Twelve Data result |
+| 🔗 **Several trades** | One video each, or one continuous video |
+| ⏱️ **Control** | Timeframe `M1` to `H4`, replay range, chart scale, video length |
+| 🔊 **Sound** | Ticks, order clicks and a result chime |
 
-Requires [Claude Code](https://claude.com/claude-code), `git`, Python 3.9+, [Pillow](https://pypi.org/project/pillow/) and [ffmpeg](https://ffmpeg.org/) on your PATH. For `.xlsx` reports, also install `openpyxl`.
+## ⬇️ Install
+
+You need [Claude Code](https://claude.com/claude-code), `git`, Python 3.9+ and [ffmpeg](https://ffmpeg.org/) on your PATH.
 
 ```bash
 pip install pillow openpyxl
@@ -48,19 +63,23 @@ New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force ".claude\skills\trade-recap" "$env:USERPROFILE\.claude\skills\"
 ```
 
-Restart Claude Code.
+Restart Claude Code. `openpyxl` is only for `.xlsx` reports.
 
-## How to use
+## 🚀 How to use
 
-Ask Claude in plain words:
+1. In MT5, open **Toolbox > History**, right-click, and select **Report > HTML**.
+2. Ask Claude:
 
 ```
 > Make a trade recap video from C:\Users\me\Downloads\ReportHistory.html
 ```
 
-Or type `/trade-recap`. Claude asks for the style, replay range, timeframe and length, then renders into `recaps/`.
+3. Answer the questions about style, range and length. The video goes to `recaps/`.
 
-To run the script without Claude (use `python3` on macOS and Linux):
+<details>
+<summary><b>Run the script without Claude</b></summary>
+
+Use `python3` on macOS and Linux.
 
 ```bash
 python .claude/skills/trade-recap/scripts/recap.py list ReportHistory.html
@@ -80,11 +99,11 @@ python .claude/skills/trade-recap/scripts/recap.py video --trade ReportHistory.h
 | `--tz` | time zone label | `WIB` |
 | `--note` | your takeaway (Ledger only) | none |
 
-The full rules are in [SKILL.md](.claude/skills/trade-recap/SKILL.md).
+</details>
 
-## Example
+## 🧪 Example
 
-The `examples/` folder has a made-up gold trade ([trade.json](examples/trade.json)) and its candles ([candles.csv](examples/candles.csv)):
+A made-up gold trade ([trade.json](examples/trade.json)) and its candles ([candles.csv](examples/candles.csv)) are in `examples/`.
 
 ```bash
 cd examples
@@ -93,23 +112,26 @@ python ../.claude/skills/trade-recap/scripts/recap.py video --trade trade.json -
 
 This writes three videos to `examples/recaps/`.
 
-## Good to know
+## ⚠️ Good to know
 
 - Prices and fills come from your data. The order of ticks inside a candle is simulated.
-- Every video keeps the `Replay` tag. It is a picture of past trades, not advice.
+- Every video keeps the `Replay` tag. It shows past trades. It is not advice.
 - Fonts download from Google Fonts on the first run.
 
-## Repository layout
+## 📁 Project layout
 
-```
-.claude/skills/trade-recap/   the skill (SKILL.md, scripts, icon font)
-examples/                     sample trade and candles
-assets/                       README pictures
-LICENSE                       MIT
-```
+| Folder | Content |
+|---|---|
+| `.claude/skills/trade-recap` | The skill: [SKILL.md](.claude/skills/trade-recap/SKILL.md), script, icon font |
+| `examples` | Sample trade and candles |
+| `assets` | README pictures |
 
-## License
+## 📜 License
 
-[MIT](LICENSE). Copyright (c) 2026 JasonPieterK.
+Released under the [MIT License](LICENSE). Copyright (c) 2026 JasonPieterK.
 
-The bundled [Phosphor Icons](https://phosphoricons.com/) font is MIT licensed, see [Phosphor-LICENSE.txt](.claude/skills/trade-recap/assets/Phosphor-LICENSE.txt).
+## 🙏 Credits
+
+- [Phosphor Icons](https://phosphoricons.com/) (MIT) are the icons. See the [license](.claude/skills/trade-recap/assets/Phosphor-LICENSE.txt).
+- [FFmpeg](https://ffmpeg.org/) makes the video.
+- [Pillow](https://python-pillow.org/) draws the frames.
